@@ -1,0 +1,65 @@
+<h2>User Form</h2>
+
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" placeholder="Enter name" />
+    <mat-error *ngIf="userForm.get('name')?.touched && userForm.get('name')?.invalid">
+      Name is required
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" placeholder="Enter email" />
+    <mat-error *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid">
+      <span *ngIf="userForm.get('email')?.errors?.['required']">Email is required</span>
+      <span *ngIf="userForm.get('email')?.errors?.['email']">Invalid email</span>
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Date of Birth</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="dob" />
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-error *ngIf="userForm.get('dob')?.touched && userForm.get('dob')?.invalid">
+      Date of Birth is required
+    </mat-error>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">Save User</button>
+    <button type="button" (click)="onLoginClick()">Login / Go to protected</button>
+</form>
+
+<div class="logout-container" style="text-align: right; margin: 10px;">
+  <button (click)="logout()" class="btn btn-danger">Logout</button>
+</div>
+
+
+<button mat-raised-button color="warn" (click)="testInterceptor()">Test Interceptor</button>
+
+
+<!-- 🟦 Progress bar moved here -->
+<mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+<hr />
+
+<h2>User List</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Date of Birth</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.name }}</td>
+      <td>{{ user.email }}</td>
+      <!-- <td>{{ user.dob | date }}</td> -->
+    </tr>
+  </tbody>
+</table>

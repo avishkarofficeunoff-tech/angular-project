@@ -1,0 +1,28 @@
+<div class="login-container" style="max-width: 400px; margin: 60px auto; padding: 24px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa;">
+  <h2 style="text-align: center; margin-bottom: 20px;">Login</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div style="margin-bottom: 12px;">
+      <label>Username</label><br />
+      <input type="text" formControlName="username" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label>Password</label><br />
+      <input type="password" formControlName="password" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
+    </div>
+
+    <div *ngIf="errorMessage" style="color: crimson; margin-bottom: 12px; text-align: center;">
+      {{ errorMessage }}
+    </div>
+
+    <button type="submit" [disabled]="loading"
+      style="width: 100%; padding: 10px; background-color: #1976d2; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      {{ loading ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+
+  <!-- <div style="margin-top: 16px; text-align: center; font-size: 13px; color: #666;">
+    <p>Use <b>admin / password123</b> to log in (local test)</p>
+  </div> -->
+</div>

@@ -1,0 +1,87 @@
+// 🌿 Page container
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center; // ✅ Center horizontally
+  justify-content: flex-start;
+  min-height: 100vh;
+  background-color: #f8f9fb;
+  padding: 40px 20px;
+  font-family: 'Roboto', sans-serif;
+  color: #333;
+}
+
+// 🧾 Titles
+h2 {
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+// 💳 Form container
+form {
+  background: #ffffff;
+  padding: 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 480px; // ✅ Keeps form compact
+  margin-bottom: 40px;
+}
+
+// 🧱 Material input fields
+mat-form-field {
+  width: 100%;
+}
+
+// 💫 Progress Bar
+mat-progress-bar {
+  width: 100%;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+
+// 🧍 Submit button
+button {
+  align-self: center;
+  font-weight: 600;
+  padding: 10px 28px;
+  border-radius: 8px;
+}
+
+// 📋 User List
+table {
+  width: 100%;
+  max-width: 800px;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+th {
+  background-color: #3f51b5;
+  color: white;
+  text-align: left;
+  padding: 12px;
+  font-weight: 500;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #f1f3f8;
+  transition: background-color 0.2s ease;
+}
